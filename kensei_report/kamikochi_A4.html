@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>県政報告｜上高地の諸課題について（令和8年11月定例会 一般質問）</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --ink:#1d2a30;
+    --deep:#0e3b47;
+    --teal:#1f6f7a;
+    --glacier:#e6f1f2;
+    --line:#c9dcde;
+    --accent:#c2562f;
+    --muted:#5d6e73;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#d9dfe1; }
+  body{
+    font-family:"Noto Sans CJK JP","Noto Sans JP","IPAPGothic",sans-serif;
+    color:var(--ink);
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .page{
+    width:210mm; height:297mm; margin:0 auto; background:#fff;
+    position:relative; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  @media screen{ .page{ margin:10mm auto; box-shadow:0 2px 12px rgba(0,0,0,.18);} }
+  @media print{ html,body{background:#fff;} .page{ margin:0; box-shadow:none; } }
+
+  /* ---------- header ---------- */
+  header{
+    position:relative; color:#fff;
+    background:linear-gradient(180deg,#0b3440 0%,#145563 70%,#1f6f7a 100%);
+    padding:8mm 12mm 14mm 12mm;
+  }
+  .kicker{ display:flex; align-items:center; gap:3mm; font-size:9pt; letter-spacing:.06em; }
+  .badge{
+    font-family:"Noto Serif CJK JP",serif; font-weight:700;
+    background:#fff; color:var(--deep); padding:1.2mm 3.2mm; font-size:12pt; letter-spacing:.18em;
+  }
+  .kicker .session{ opacity:.92; }
+  h1{
+    font-family:"Noto Serif CJK JP",serif; font-weight:900;
+    font-size:27pt; line-height:1.25; letter-spacing:.04em; margin-top:4.5mm;
+  }
+  h1 small{ display:block; font-size:12.5pt; font-weight:700; letter-spacing:.08em; margin-bottom:1.2mm; opacity:.95; }
+  .lead{ font-size:9pt; line-height:1.7; margin-top:3mm; max-width:124mm; opacity:.95; }
+  .who{
+    position:absolute; right:12mm; top:25mm; text-align:right;
+  }
+  .who .party{ font-size:8.6pt; letter-spacing:.08em; opacity:.92; }
+  .who .role{ font-size:9pt; margin-top:1mm; letter-spacing:.06em; }
+  .who .name{
+    font-family:"Noto Serif CJK JP",serif; font-weight:900; font-size:27pt; letter-spacing:.2em; margin-top:1mm;
+    margin-right:-.2em;
+  }
+  .ridge{ position:absolute; left:0; right:0; bottom:-1px; width:100%; height:15mm; display:block; }
+
+  /* ---------- key figures ---------- */
+  .figs{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    margin:0 12mm; transform:translateY(-6mm);
+    background:#fff; border:1px solid var(--line); box-shadow:0 1.5mm 4mm rgba(14,59,71,.10);
+  }
+  .fig{ padding:2.4mm 3mm 2.2mm; text-align:center; border-left:1px solid var(--line); }
+  .fig:first-child{ border-left:none; }
+  .fig .num{ font-family:"Noto Serif CJK JP",serif; font-weight:900; color:var(--deep); font-size:17pt; line-height:1.1; }
+  .fig .num span{ font-size:10pt; font-weight:700; margin-left:.5mm; }
+  .fig .num.hot{ color:var(--accent); }
+  .fig .cap{ font-size:7pt; color:var(--muted); line-height:1.4; margin-top:.8mm; }
+
+  /* ---------- Q&A ---------- */
+  main{
+    flex:1; margin:-2.5mm 12mm 0; display:grid;
+    grid-template-columns:1fr 1fr; column-gap:6mm; row-gap:3.2mm; align-content:start;
+  }
+  .qa{ display:flex; flex-direction:column; }
+  .qa.wide{ grid-column:1 / -1; }
+  .qa h2{
+    display:flex; align-items:baseline; gap:2.4mm;
+    font-size:11pt; font-weight:900; color:var(--deep);
+    border-bottom:1.6pt solid var(--deep); padding-bottom:1mm; margin-bottom:1.6mm; letter-spacing:.02em;
+  }
+  .qa h2 .no{
+    font-family:"Noto Serif CJK JP",serif; color:#fff; background:var(--teal);
+    font-size:10pt; min-width:6mm; height:6mm; line-height:6mm; text-align:center; flex:none;
+    transform:translateY(-.4mm);
+  }
+  .row{ display:grid; grid-template-columns:7mm 1fr; column-gap:2mm; font-size:7.9pt; line-height:1.55; text-align:justify; }
+  .row + .row{ margin-top:1.4mm; }
+  .tag{
+    font-weight:900; font-size:8pt; text-align:center; height:6.4mm; line-height:6.4mm; color:#fff;
+  }
+  .q .tag{ background:var(--deep); }
+  .a .tag{ background:var(--accent); }
+  .a .body{ background:var(--glacier); padding:1.1mm 2.2mm; }
+  .a .by{ display:block; font-size:7.3pt; color:var(--muted); font-weight:700; margin-bottom:.3mm; }
+  .q .body{ padding-top:.6mm; }
+  b.em{ color:var(--accent); font-weight:700; }
+  .pending{
+    border:1px dashed var(--accent); color:var(--accent); background:#fff8f4;
+    font-size:7.2pt; padding:1.1mm 2mm; line-height:1.45;
+  }
+  .note-me{ margin-top:1.3mm; font-size:7.9pt; line-height:1.5; border-left:2.4pt solid var(--teal); padding:.4mm 0 .4mm 2.4mm; }
+
+  .wide .cols{ display:grid; grid-template-columns:1fr 1fr; column-gap:6mm; }
+
+  /* ---------- message & footer ---------- */
+  .message{
+    margin:3.4mm 12mm 0; padding:2.6mm 5mm;
+    background:var(--deep); color:#fff; display:flex; gap:5mm; align-items:center;
+  }
+  .message .h{
+    font-family:"Noto Serif CJK JP",serif; font-weight:900; font-size:12pt; letter-spacing:.1em; flex:none;
+    border-right:1px solid rgba(255,255,255,.35); padding-right:5mm;
+  }
+  .message p{ font-size:8.2pt; line-height:1.6; }
+  footer{
+    margin:2.4mm 12mm 6mm; display:flex; justify-content:space-between; align-items:flex-end;
+    font-size:7.6pt; color:var(--muted); line-height:1.6;
+  }
+  footer .office{ color:var(--ink); }
+  footer .office strong{ font-size:10pt; font-family:"Noto Serif CJK JP",serif; letter-spacing:.08em; }
+  footer .fill{ color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="kicker">
+      <span class="badge">県政報告</span>
+      <span class="session">長野県議会 令和8年11月定例会　一般質問（12月4日）</span>
+    </div>
+    <h1><small>上高地の諸課題について</small>上高地の安全と未来を、<br>次の段階へ。</h1>
+    <p class="lead">今シーズン約182万人が訪れた上高地。孤立への備え、治安、老朽化した施設など山積する課題について、地元の声を県政に届けるため5つの論点で質問しました。</p>
+    <div class="who">
+      <div class="party">自由民主党県議団</div>
+      <div class="role">長野県議会議員</div>
+      <div class="name">青木 崇</div>
+    </div>
+    <svg class="ridge" viewBox="0 0 2100 240" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="#2b7f89" opacity=".55" d="M0 150 L120 120 L210 140 L330 70 L420 110 L520 60 L600 95 L700 40 L790 85 L880 55 L980 105 L1090 70 L1180 115 L1300 80 L1420 130 L1540 95 L1660 140 L1800 100 L1930 135 L2100 110 L2100 240 L0 240 Z"/>
+      <path fill="#ffffff" d="M0 205 L160 175 L300 190 L460 150 L600 178 L760 140 L900 172 L1060 150 L1200 182 L1380 160 L1540 190 L1720 168 L1900 195 L2100 180 L2100 240 L0 240 Z"/>
+    </svg>
+  </header>
+
+  <section class="figs">
+    <div class="fig"><div class="num">約182<span>万人</span></div><div class="cap">今シーズンの来訪者数<br>（4月開山〜11月閉山）</div></div>
+    <div class="fig"><div class="num">1<span>本</span></div><div class="cap">上高地へ通じる車道は<br>県道上高地公園線のみ</div></div>
+    <div class="fig"><div class="num hot">約1,700<span>人</span></div><div class="cap">昨年8月11日、雨量規制で<br>上高地に孤立した滞在者</div></div>
+    <div class="fig"><div class="num">約7<span>か月</span></div><div class="cap">マイカー規制の期間<br>（4月中旬〜11月中旬）</div></div>
+  </section>
+
+  <main>
+    <!-- 1 -->
+    <article class="qa">
+      <h2><span class="no">1</span>雨量規制による孤立への対策</h2>
+      <div class="row q"><div class="tag">問</div><div class="body">中ノ湯〜上高地の<b class="em">7.6km</b>は一定の雨量で通行止めとなる事前通行規制区間。昨年度は規制が4回あり、8月11日に約1,700人、翌12日にも約200人が孤立した。協議会での検討状況と、規制の予告・下山輸送・解除の迅速化など運用改善への取組は。</div></div>
+      <div class="row a"><div class="tag">答</div><div class="body"><span class="by">建設部長</span>連絡協議会で今年度の通行規制を振り返って検証し、運用や解除のあり方を議論していく。精度の高い気象情報に基づき、規制の的確な予告に努める。デジタルサイネージでの情報発信や、カメラ等を活用した規制判断にも取り組んでおり、利用者の安全確保を最優先に改善を進める。</div></div>
+    </article>
+
+    <!-- 2 -->
+    <article class="qa">
+      <h2><span class="no">2</span>上高地新トンネルの実現に向けて</h2>
+      <div class="row q"><div class="tag">問</div><div class="body">孤立のおそれは観光だけでなく救急・防災面でも大きな懸念。その根本解決となる<b class="em">新トンネルは地元の悲願</b>。3年前の自民党県議団政調会による地元との意見交換会を機に要望を重ね、本年4月、県は今年度中に調査に着手する考えを示した。今年度の調査内容と進捗、来年度以降の進め方は。</div></div>
+      <div class="row a"><div class="tag">答</div><div class="body"><span class="by">建設部長</span><div class="pending">【要確認】答弁が録音記録から確認できませんでした。会議録で答弁要旨を確認のうえ記入してください。</div></div></div>
+      <p class="note-me">調査の成果を次の歩みへしっかりつなげていただくよう、強くお願いしました。</p>
+    </article>
+
+    <!-- 3 -->
+    <article class="qa">
+      <h2><span class="no">3</span>上高地の安全・安心（派出所・白タク）</h2>
+      <div class="row q"><div class="tag">問</div><div class="body">警備派出所は夏季のほか春の大型連休・秋の土日祝を中心に開設され、署員が2人ずつ持ち回りで勤務。熊、外国人観光客、落とし物、遭難など対応は増え、未開設期間は地元団体が担う。<b class="em">シーズンを通じた開設</b>など体制の拡充を。また、外国人観光客を対象とした白タク行為への対応方針は。</div></div>
+      <div class="row a"><div class="tag">答</div><div class="body"><span class="by">警察本部長</span>白タク行為は全国的な課題であり、交通事業者等と連携して未然防止のための広報啓発を行うとともに、状況に応じた取締りを実施する。
+        <div class="pending" style="margin-top:1.2mm">【要確認】派出所の開設期間・体制への答弁は記録が不明瞭。会議録で確認のうえ追記してください。</div></div></div>
+    </article>
+
+    <!-- 4 -->
+    <article class="qa">
+      <h2><span class="no">4</span>老朽化した歩道・橋・木道の整備</h2>
+      <div class="row q"><div class="tag">問</div><div class="body">素晴らしい景観に比べ、足元の施設の老朽化がかねてより指摘されている。橋や木道の更新を含め、国・松本市・地元と連携し、国立公園の保護と利用を担う立場から利用環境の整備にどう取り組むか。</div></div>
+      <div class="row a"><div class="tag">答</div><div class="body"><span class="by">環境部長</span>国が主要な利用拠点、松本市が公衆トイレ等、県が一部の歩道施設等を整備している。国立公園の重要施設は国が整備するとの原則のもと、<b class="em">本年4月に国と関係者で覚書を締結</b>。国が管理者としての責任を果たすよう求めるとともに、県も関係機関と連携し必要な意見を示しながら整備を進める。</div></div>
+    </article>
+
+    <!-- 5 -->
+    <article class="qa wide">
+      <h2><span class="no">5</span>乗鞍・上高地での水素タクシー実証</h2>
+      <div class="cols">
+        <div class="row q"><div class="tag">問</div><div class="body">10〜11月、水素で走るタクシーを乗鞍・上高地で営業運行し、新島々駅周辺の移動式水素ステーションから補給しながら山岳路線のデータを収集した。県内の民間水素ステーションは長野市の1か所のみ。成果と課題をどう評価し、バスでの実証や供給拠点の整備など、実装へどう進めるか。</div></div>
+        <div class="row a"><div class="tag">答</div><div class="body"><span class="by">産業労働部長</span>10月26日から計14回、約8,000km運行。利用者からは静かさへの評価があり、事業者や地域の水素への理解が深まった。一方、移動式ステーションの設置場所に係る法令上の整理などの課題も。データ等を分析し、バスを含む実証のあり方や、需要を踏まえた供給拠点のあり方を検討する。</div></div>
+      </div>
+    </article>
+  </main>
+
+  <section class="message">
+    <div class="h">青木崇より</div>
+    <p>上高地の課題は、観光だけでなく、そこで働き、訪れる人の命と暮らしに直結します。本日の答弁を、国や地元の皆さんと力を合わせて着実に次の段階へ進めるよう、引き続き取り組んでまいります。</p>
+  </section>
+
+  <footer>
+    <div>※質問・答弁は要旨です。正式な内容は長野県議会の会議録をご覧ください。</div>
+    <div class="office"><strong>青木 崇 事務所</strong>　<span class="fill">〒＿＿＿　住所＿＿＿＿＿＿　TEL＿＿＿＿</span></div>
+  </footer>
+
+</div>
+</body>
+</html>
