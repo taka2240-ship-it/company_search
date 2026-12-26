@@ -1,0 +1,10 @@
+{
+  "name": "company-search",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "lint:design": "node scripts/lint-design.mjs",
+    "test": "node --test"
+  }
+}
