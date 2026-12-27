@@ -63,6 +63,15 @@ function span(text, className) {
   return el;
 }
 
+// 「株式会社」などの途中で折り返さないようにする
+function createName(name) {
+  const el = document.createDocumentFragment();
+  for (const part of name.split(/(株式会社|合同会社)/)) {
+    if (part) el.append(/^(株式|合同)会社$/.test(part) ? span(part, 'nowrap') : part);
+  }
+  return el;
+}
+
 const formatEmployees = (company) => `${company.employees.toLocaleString('ja-JP')}人`;
 const formatListed = (company) => (company.listed ? '上場' : '非上場');
 
@@ -71,9 +80,11 @@ function createRow(company, params) {
   const query = new URLSearchParams(params);
   query.set('id', company.id);
 
+  const title = span('', 'row-title');
+  title.append(createName(company.name));
   const main = span('', 'row-main');
   main.append(
-    span(company.name, 'row-title'),
+    title,
     span(`${company.industry}、${company.prefecture}、${formatListed(company)}`, 'row-sub'),
   );
   const detail = span('', 'row-detail numeric');

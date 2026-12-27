@@ -99,6 +99,10 @@ h2 {
   font-variant-numeric: tabular-nums;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 /* ナビゲーションバー。下の内容が透けるので、戻る操作だけを置く */
 .nav-bar {
   position: sticky;

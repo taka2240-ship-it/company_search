@@ -23,7 +23,7 @@ function createItem(label, value, className = '') {
 
 function renderCompany(company) {
   document.title = `${company.name} | 企業詳細（サンプル）`;
-  $('name').textContent = company.name;
+  $('name').replaceChildren(createName(company.name));
   $('description').textContent = company.description;
   $('stats').append(
     createItem('従業員数', formatEmployees(company)),
