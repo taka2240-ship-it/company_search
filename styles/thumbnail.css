@@ -1,0 +1,64 @@
+/* 記事サムネイル。400×210px で組み、3 倍で書き出す（1200×630px）。docs/design-system.md「記事サムネイル」を参照 */
+* { box-sizing: border-box; margin: 0; }
+
+.thumbnail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100vw;
+  height: 100vh;
+  padding: var(--size-lg);
+  overflow: hidden;
+  background: var(--color-bg-layout);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.thumbnail-kicker {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size);
+  line-height: var(--line-height);
+}
+
+.thumbnail-title {
+  font-size: var(--font-size-heading-2);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-heading-2);
+  white-space: nowrap;
+}
+
+.thumbnail-facts { display: flex; gap: var(--size); }
+.thumbnail-facts dt { color: var(--color-text-secondary); }
+
+.thumbnail-facts dd {
+  font-size: var(--font-size-heading-4);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-heading-4);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.thumbnail-portrait {
+  position: absolute;
+  top: -1%;
+  right: -3%;
+  width: 40%;
+}
+
+.thumbnail-byline {
+  position: absolute;
+  right: var(--size);
+  bottom: var(--size-xs);
+  padding: var(--size-xxs) var(--size-xs);
+  border-radius: var(--border-radius-sm);
+  background: var(--color-bg-container);
+}
+
+.thumbnail-byline strong {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-strong);
+  line-height: var(--line-height-lg);
+}
