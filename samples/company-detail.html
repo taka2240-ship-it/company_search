@@ -8,34 +8,42 @@
   <link rel="stylesheet" href="../styles/components.css">
 </head>
 <body>
-  <nav class="nav-bar" aria-label="戻る">
-    <div class="nav-bar-content">
+  <nav class="bar" aria-label="戻る">
+    <div class="content">
       <a class="link" id="back" href="company-search.html"><span class="chevron-back" aria-hidden="true"></span>企業検索</a>
     </div>
   </nav>
-  <main class="page">
-    <header class="section">
-      <h1 id="name">企業が見つかりません</h1>
-      <p class="prose" id="description">URLが正しいか確認するか、検索画面から選び直してください。</p>
-    </header>
-
-    <dl class="stats numeric" id="stats" hidden></dl>
-
-    <section class="section" id="profile" aria-labelledby="profile-title" hidden>
-      <div class="section-header"><h2 id="profile-title">基本情報</h2></div>
-      <dl class="group" id="profile-list"></dl>
-    </section>
-
-    <section class="section" id="related" aria-labelledby="related-title" hidden>
-      <div class="section-header">
-        <h2 id="related-title">同じ業種の企業</h2>
-        <a class="link" id="related-all">すべて見る</a>
+  <main>
+    <section class="band">
+      <div class="content hero">
+        <p class="eyebrow" id="category" hidden></p>
+        <h1 class="headline-elevated" id="name">企業が見つかりません。</h1>
+        <p class="intro" id="description">URLが正しいか確認するか、検索画面から選び直してください。</p>
       </div>
-      <ul class="group" id="related-list"></ul>
     </section>
 
-    <p class="footnote">デザイン確認用のサンプルです。表示している企業はすべて架空です。</p>
+    <section class="band band-feature" id="figures" aria-label="主な数値" hidden>
+      <div class="content"><dl class="stats numeric reveal" id="stats"></dl></div>
+    </section>
+
+    <section class="band" id="profile" aria-labelledby="profile-title" hidden>
+      <div class="content">
+        <h2 class="reveal" id="profile-title">基本情報</h2>
+        <dl class="specs" id="specs"></dl>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="related" aria-labelledby="related-title" hidden>
+      <div class="content">
+        <div class="band-header reveal">
+          <h2 id="related-title">同じ業種の企業</h2>
+          <a class="link" id="related-all">すべて見る<span class="chevron" aria-hidden="true"></span></a>
+        </div>
+        <ul class="tiles" id="related-list"></ul>
+      </div>
+    </section>
   </main>
+  <footer class="footer"><div class="content"><p>デザイン確認用のサンプルです。表示している企業はすべて架空です。</p></div></footer>
   <script src="companies.js"></script>
   <script src="company-detail.js"></script>
 </body>

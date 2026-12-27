@@ -56,18 +56,11 @@ const COMPANIES = [
 
 const $ = (id) => document.getElementById(id);
 
-function span(text, className) {
-  const el = document.createElement('span');
-  el.className = className;
-  el.textContent = text;
-  return el;
-}
-
 // 「株式会社」などの途中で折り返さないようにする
 function createName(name) {
   const el = document.createDocumentFragment();
   for (const part of name.split(/(株式会社|合同会社)/)) {
-    if (part) el.append(/^(株式|合同)会社$/.test(part) ? span(part, 'nowrap') : part);
+    if (part) el.append(/^(株式|合同)会社$/.test(part) ? element('span', 'nowrap', part) : part);
   }
   return el;
 }
@@ -75,28 +68,25 @@ function createName(name) {
 const formatEmployees = (company) => `${company.employees.toLocaleString('ja-JP')}人`;
 const formatListed = (company) => (company.listed ? '上場' : '非上場');
 
-// 行全体が詳細へのリンク。検索条件（params）を引き継いで、同じ検索結果に戻れるようにする
-function createRow(company, params) {
+function element(tag, className, ...children) {
+  const el = document.createElement(tag);
+  el.className = className;
+  el.append(...children);
+  return el;
+}
+
+// タイル全体が詳細へのリンク。検索条件（params）を引き継いで、同じ検索結果に戻れるようにする
+function createTile(company, params) {
   const query = new URLSearchParams(params);
   query.set('id', company.id);
 
-  const title = span('', 'row-title');
-  title.append(createName(company.name));
-  const main = span('', 'row-main');
-  main.append(
-    title,
-    span(`${company.industry}、${company.prefecture}、${formatListed(company)}`, 'row-sub'),
-  );
-  const detail = span('', 'row-detail numeric');
-  detail.append(span(formatEmployees(company), ''), span(`${company.founded}年設立`, 'row-sub'));
-  const chevron = span('', 'chevron');
-  chevron.setAttribute('aria-hidden', 'true');
-
-  const link = document.createElement('a');
-  link.className = 'list-row';
+  const more = element('span', 'tile-more', '詳しく見る', element('span', 'chevron'));
+  more.setAttribute('aria-hidden', 'true');
+  const link = element('a', 'tile',
+    element('p', 'tile-note tile-category', company.industry),
+    element('h3', '', createName(company.name)),
+    element('p', 'tile-note', `${company.prefecture}、${company.founded}年設立、${formatListed(company)}`),
+    element('div', 'tile-footer', element('span', '', formatEmployees(company)), more));
   link.href = `company-detail.html?${query}`;
-  link.append(main, detail, chevron);
-  const item = document.createElement('li');
-  item.append(link);
-  return item;
+  return element('li', '', link);
 }

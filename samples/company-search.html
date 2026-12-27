@@ -8,60 +8,69 @@
   <link rel="stylesheet" href="../styles/components.css">
 </head>
 <body>
-  <main class="page">
-    <form id="search-form" class="section" role="search">
-      <h1>企業検索</h1>
-      <div class="search-field">
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
-        <input id="keyword" name="keyword" type="search" placeholder="会社名、法人番号" aria-label="会社名、法人番号で検索" autocomplete="off" enterkeyhint="search">
+  <header class="bar"><div class="content">企業検索</div></header>
+  <main>
+    <section class="band">
+      <div class="content hero">
+        <h1>企業を、見つけよう。</h1>
+        <p class="intro secondary">名前から。業種から。場所から。</p>
+        <form id="search-form" class="search-form" role="search">
+          <div class="search-field">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+            <input id="keyword" name="keyword" type="search" placeholder="会社名、法人番号" aria-label="会社名、法人番号で検索" autocomplete="off" enterkeyhint="search">
+          </div>
+          <div class="popup-group">
+            <div class="popup">
+              <label for="industry">業種</label>
+              <select id="industry" name="industry"><option value="">すべて</option></select>
+            </div>
+            <div class="popup">
+              <label for="prefecture">都道府県</label>
+              <select id="prefecture" name="prefecture"><option value="">すべて</option></select>
+            </div>
+            <div class="popup">
+              <label for="employees">従業員数</label>
+              <select id="employees" name="employees">
+                <option value="">すべて</option>
+                <option value="0-99">100人未満</option>
+                <option value="100-999">100〜999人</option>
+                <option value="1000-">1,000人以上</option>
+              </select>
+            </div>
+          </div>
+        </form>
       </div>
-      <div class="popup-group">
-        <div class="popup">
-          <label for="industry">業種</label>
-          <select id="industry" name="industry"><option value="">すべて</option></select>
-        </div>
-        <div class="popup">
-          <label for="prefecture">都道府県</label>
-          <select id="prefecture" name="prefecture"><option value="">すべて</option></select>
-        </div>
-        <div class="popup">
-          <label for="employees">従業員数</label>
-          <select id="employees" name="employees">
-            <option value="">すべて</option>
-            <option value="0-99">100人未満</option>
-            <option value="100-999">100〜999人</option>
-            <option value="1000-">1,000人以上</option>
-          </select>
-        </div>
-        <div class="popup">
-          <label for="sort">並び順</label>
-          <select id="sort">
-            <option value="name:ascending">会社名</option>
-            <option value="employees:descending">従業員数が多い順</option>
-            <option value="employees:ascending">従業員数が少ない順</option>
-            <option value="founded:ascending">設立が古い順</option>
-            <option value="founded:descending">設立が新しい順</option>
-          </select>
-        </div>
-      </div>
-    </form>
+    </section>
 
-    <section class="section" aria-labelledby="count">
-      <div class="section-header">
-        <h2 id="count" role="status"></h2>
-        <button class="link" id="clear" type="button">条件をクリア</button>
-      </div>
-      <ul class="group" id="results"></ul>
-      <div class="group" id="empty" hidden>
-        <div class="empty">
-          <p class="row-title">条件に合う企業がありません</p>
-          <p class="prose">条件を減らすか、会社名の一部だけで検索してください。</p>
-          <button class="button-prominent" id="empty-clear" type="button">条件をクリア</button>
+    <section class="band band-alt" id="results-band" aria-labelledby="count">
+      <div class="content">
+        <div class="band-header">
+          <h2 id="count" role="status"></h2>
+          <div class="band-actions">
+            <button class="link" id="clear" type="button">条件をクリア</button>
+            <div class="popup">
+              <label for="sort">並び順</label>
+              <select id="sort">
+                <option value="name:ascending">会社名</option>
+                <option value="employees:descending">従業員数が多い順</option>
+                <option value="employees:ascending">従業員数が少ない順</option>
+                <option value="founded:ascending">設立が古い順</option>
+                <option value="founded:descending">設立が新しい順</option>
+              </select>
+            </div>
+          </div>
         </div>
+        <ul class="tiles" id="results"></ul>
+        <div class="tile tile-message" id="empty" hidden>
+          <h3>条件に合う企業がありません。</h3>
+          <p class="secondary">条件を減らすか、会社名の一部だけで検索してください。</p>
+          <button class="button" id="empty-clear" type="button">条件をクリア</button>
+        </div>
+        <div class="popup-group"><button class="button" id="more" type="button"></button></div>
       </div>
-      <p class="footnote">デザイン確認用のサンプルです。表示している企業はすべて架空です。</p>
     </section>
   </main>
+  <footer class="footer"><div class="content"><p>デザイン確認用のサンプルです。表示している企業はすべて架空です。</p></div></footer>
   <script src="companies.js"></script>
   <script src="company-search.js"></script>
 </body>

@@ -1,7 +1,7 @@
 'use strict';
 
 // 企業データと行の表示は companies.js にある
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 12; // 2 列でも 3 列でも端がそろう数
 const FILTERS = ['keyword', 'industry', 'prefecture', 'employees'];
 // page は「さらに表示」で何ページ分まで広げたか
 const DEFAULTS = { sort: 'name', direction: 'ascending', page: 1 };
@@ -55,22 +55,6 @@ function findCompanies() {
       : a[state.sort] - b[state.sort]));
 }
 
-function createMoreRow(rest) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className = 'list-row row-action';
-  button.textContent = `さらに${Math.min(rest, PAGE_SIZE)}社を表示`;
-  button.addEventListener('click', () => {
-    const next = state.page * PAGE_SIZE;
-    update({ page: state.page + 1 });
-    // ボタンは消えるので、追加した最初の行へフォーカスを移す
-    $('results').children[next].querySelector('a').focus();
-  });
-  const item = document.createElement('li');
-  item.append(button);
-  return item;
-}
-
 function render() {
   const found = findCompanies();
   state.page = Math.min(state.page, Math.max(1, Math.ceil(found.length / PAGE_SIZE)));
@@ -79,8 +63,9 @@ function render() {
   history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
 
   $('count').textContent = `${found.length.toLocaleString('ja-JP')}社`;
-  $('results').replaceChildren(...shown.map((c) => createRow(c, params)));
-  if (found.length > shown.length) $('results').append(createMoreRow(found.length - shown.length));
+  $('results').replaceChildren(...shown.map((c) => createTile(c, params)));
+  $('more').hidden = found.length === shown.length;
+  $('more').textContent = `さらに${Math.min(found.length - shown.length, PAGE_SIZE)}社を表示`;
   $('results').hidden = !found.length;
   $('empty').hidden = found.length > 0;
   $('clear').hidden = !found.length || !FILTERS.some((key) => state.filters[key]);
@@ -106,16 +91,23 @@ for (const key of ['industry', 'prefecture']) {
 
 // 入力と同時に検索する。日本語の変換中は確定を待つ
 form.addEventListener('input', (event) => {
-  if (!event.isComposing && event.target !== $('sort')) search();
+  if (!event.isComposing) search();
 });
 form.addEventListener('compositionend', search);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   $('keyword').blur();
+  $('results-band').scrollIntoView();
 });
 $('sort').addEventListener('change', (event) => {
   const [sort, direction] = event.target.value.split(':');
   update({ sort, direction });
+});
+$('more').addEventListener('click', () => {
+  const next = state.page * PAGE_SIZE;
+  update({ page: state.page + 1 });
+  // 追加した最初の企業へフォーカスを移す
+  $('results').children[next].querySelector('a').focus();
 });
 $('clear').addEventListener('click', clearFilters);
 $('empty-clear').addEventListener('click', clearFilters);

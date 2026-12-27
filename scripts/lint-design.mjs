@@ -9,7 +9,7 @@ const TOKENS = 'styles/tokens.css';
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'scripts', 'test']);
 const CSS = new Set(['.css', '.scss']);
 const MARKUP = new Set(['.html', '.vue', '.js', '.jsx', '.ts', '.tsx']);
-const BREAKPOINTS = new Set([768]);
+const BREAKPOINTS = new Set([735, 1069]);
 
 const COLOR = /(?<![\w&-])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])|\b(?:rgb|hsl|oklch|oklab|lab|lch|hwb)a?\(/i;
 const NAMED = /(?<![\w-])(?:white|black|red|blue|green|gray|grey|orange|yellow|purple|pink|silver|navy)(?![\w-])/i;
@@ -19,12 +19,12 @@ const IGNORE = /design-lint-ignore:\s*(?!\*\/|-->)\S/;
 // [文字・部品の色, 背景色, 必要なコントラスト比]
 const CONTRAST = [
   ...['color-label', 'color-label-secondary', 'color-accent']
-    .flatMap((fg) => ['color-bg', 'color-bg-elevated'].map((bg) => [fg, bg, 4.5])),
-  ['color-label', 'color-control', 4.5],
-  ['color-label', 'color-pressed', 4.5],
-  ['color-label-secondary', 'color-pressed', 4.5],
-  ['color-accent', 'color-pressed', 4.5],
-  ['color-on-accent', 'color-accent-fill', 4.5],
+    .flatMap((fg) => ['color-bg', 'color-bg-alt', 'color-tile'].map((bg) => [fg, bg, 4.5])),
+  ['color-label-feature', 'color-bg-feature', 4.5],
+  ['color-label-feature-secondary', 'color-bg-feature', 4.5],
+  ['color-on-button', 'color-button', 4.5],
+  ['color-on-button', 'color-button-pressed', 4.5],
+  ['color-field-border', 'color-bg', 3],
 ];
 
 // 行番号を保ったままコメントを消す

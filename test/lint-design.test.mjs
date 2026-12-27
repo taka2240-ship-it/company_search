@@ -23,7 +23,7 @@ test('直接の値と未定義のトークンを検出する', () => {
 });
 
 test('規定外のブレークポイントを検出する', () => {
-  assert.equal(lintCss('@media (min-width: 768px) { .a { margin: 0 } }', tokens).length, 0);
+  assert.equal(lintCss('@media (min-width: 735px) { .a { margin: 0 } }', tokens).length, 0);
   assert.equal(lintCss('@media (min-width: 992px) { .a { margin: 0 } }', tokens).length, 1);
 });
 
