@@ -9,7 +9,7 @@ const TOKENS = 'styles/tokens.css';
 const SKIP = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'scripts', 'test']);
 const CSS = new Set(['.css', '.scss']);
 const MARKUP = new Set(['.html', '.vue', '.js', '.jsx', '.ts', '.tsx']);
-const BREAKPOINTS = new Set([480, 576, 768, 992, 1200, 1600, 1920]);
+const BREAKPOINTS = new Set([768]);
 
 const COLOR = /(?<![\w&-])#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})(?![\w-])|\b(?:rgb|hsl|oklch|oklab|lab|lch|hwb)a?\(/i;
 const NAMED = /(?<![\w-])(?:white|black|red|blue|green|gray|grey|orange|yellow|purple|pink|silver|navy)(?![\w-])/i;
@@ -18,21 +18,28 @@ const IGNORE = /design-lint-ignore:\s*(?!\*\/|-->)\S/;
 
 // [文字・部品の色, 背景色, 必要なコントラスト比]
 const CONTRAST = [
-  ...['color-text', 'color-text-secondary', 'color-primary', 'color-error-text']
-    .flatMap((fg) => ['color-bg-container', 'color-bg-layout'].map((bg) => [fg, bg, 4.5])),
-  ...['color-primary', 'color-primary-hover', 'color-primary-active']
-    .map((bg) => ['color-text-light-solid', bg, 4.5]),
-  ...['success', 'warning', 'error'].map((s) => [`color-${s}-text`, `color-${s}-bg`, 4.5]),
-  ['color-border-control', 'color-bg-container', 3],
+  ...['color-label', 'color-label-secondary', 'color-accent']
+    .flatMap((fg) => ['color-bg', 'color-bg-elevated'].map((bg) => [fg, bg, 4.5])),
+  ['color-label', 'color-control', 4.5],
+  ['color-label', 'color-pressed', 4.5],
+  ['color-label-secondary', 'color-pressed', 4.5],
+  ['color-accent', 'color-pressed', 4.5],
+  ['color-on-accent', 'color-accent-fill', 4.5],
 ];
 
 // 行番号を保ったままコメントを消す
 const blank = (text) => text.replace(/[^\n]/g, ' ');
 const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, blank);
 
-export function parseTokens(css) {
-  const root = stripComments(css).match(/:root\s*\{([^}]*)\}/)?.[1] ?? '';
-  return new Map([...root.matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
+const DARK = /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root\s*\{([^}]*)\}/;
+
+// dark を指定すると、ライトの値をダークの値で上書きしたものを返す
+export function parseTokens(css, { dark = false } = {}) {
+  const source = stripComments(css);
+  const blocks = [source.match(/:root\s*\{([^}]*)\}/)?.[1] ?? ''];
+  if (dark) blocks.push(source.match(DARK)?.[1] ?? '');
+  return new Map([...blocks.join('\n').matchAll(/--([\w-]+)\s*:\s*([^;]+);/g)]
+    .map((m) => [m[1], m[2].trim()]));
 }
 
 export function lintCss(source, tokens, offset = 0) {
@@ -109,11 +116,11 @@ export function contrast(fg, bg) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-export function lintTokens(tokens) {
+export function lintTokens(tokens, prefix = '') {
   const issues = [];
-  const add = (message) => issues.push({ line: 1, message });
+  const add = (message) => issues.push({ line: 1, message: prefix + message });
   for (const [name, value] of tokens) {
-    if (/^size(-|$)/.test(name) && !(parseFloat(value) % 4 === 0 && value.endsWith('px'))) {
+    if (/^space-/.test(name) && !(parseFloat(value) % 4 === 0 && value.endsWith('px'))) {
       add(`--${name}: ${value} は 4px の倍数ではない`);
     }
   }
@@ -138,13 +145,15 @@ function* walk(dir) {
 }
 
 function main() {
-  const tokens = parseTokens(readFileSync(join(ROOT, TOKENS), 'utf8'));
+  const tokenSource = readFileSync(join(ROOT, TOKENS), 'utf8');
+  const tokens = parseTokens(tokenSource);
   let files = 0;
   let count = 0;
   for (const path of walk(ROOT)) {
     const name = relative(ROOT, path).replaceAll('\\', '/');
     const source = readFileSync(path, 'utf8');
-    const issues = name === TOKENS ? lintTokens(tokens)
+    const issues = name === TOKENS
+      ? [...lintTokens(tokens), ...lintTokens(parseTokens(tokenSource, { dark: true }), 'ダーク: ')]
       : CSS.has(extname(path)) ? lintCss(source, tokens) : lintMarkup(source, tokens);
     files += 1;
     count += issues.length;

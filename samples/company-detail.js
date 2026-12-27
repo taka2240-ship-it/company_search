@@ -10,40 +10,42 @@ function formatCapital(value) {
   return `${oku ? `${oku.toLocaleString('ja-JP')}億` : ''}${man ? `${man.toLocaleString('ja-JP')}万` : ''}円`;
 }
 
-function createItem(label, content, className) {
+function createItem(label, value, className = '') {
   const item = document.createElement('div');
   item.className = className;
   const term = document.createElement('dt');
   term.textContent = label;
-  const value = document.createElement('dd');
-  value.append(content);
-  item.append(term, value);
+  const description = document.createElement('dd');
+  description.textContent = value;
+  item.append(term, description);
   return item;
 }
 
-function renderProfile(company) {
+function renderCompany(company) {
   document.title = `${company.name} | 企業詳細（サンプル）`;
   $('name').textContent = company.name;
-  $('listed').replaceWith(listedTag(company));
-  const half = 'col-md-12';
-  $('profile-list').append(
-    createItem('法人番号', span(company.id, 'numeric'), half),
-    createItem('業種', company.industry, half),
-    createItem('都道府県', company.prefecture, half),
-    createItem('設立', `${company.founded}年`, half),
-    createItem('従業員数', formatEmployees(company), half),
-    createItem('資本金', formatCapital(company.capital), half),
-    createItem('事業内容', company.description, 'item-wide'),
+  $('description').textContent = company.description;
+  $('stats').append(
+    createItem('従業員数', formatEmployees(company)),
+    createItem('設立', `${company.founded}年`),
+    createItem('資本金', formatCapital(company.capital)),
   );
+  $('profile-list').append(
+    createItem('業種', company.industry, 'list-row'),
+    createItem('都道府県', company.prefecture, 'list-row'),
+    createItem('上場区分', formatListed(company), 'list-row'),
+    createItem('法人番号', company.id, 'list-row numeric'),
+  );
+  $('stats').hidden = false;
   $('profile').hidden = false;
 }
 
 function renderRelated(company, params) {
   const others = COMPANIES.filter((c) => c.industry === company.industry && c !== company);
   if (!others.length) return;
-  $('related-table').tBodies[0].append(...others.slice(0, RELATED_LIMIT).map((c) => createRow(c, params)));
-  $('related-all').textContent = `${company.industry}の企業をすべて見る`;
+  $('related-list').append(...others.slice(0, RELATED_LIMIT).map((c) => createRow(c, params)));
   $('related-all').href = `company-search.html?${new URLSearchParams({ industry: company.industry })}`;
+  $('related-all').setAttribute('aria-label', `${company.industry}の企業をすべて見る`);
   $('related').hidden = false;
 }
 
@@ -53,8 +55,6 @@ params.delete('id');
 if (params.size) $('back').href = `company-search.html?${params}`;
 
 if (company) {
-  renderProfile(company);
+  renderCompany(company);
   renderRelated(company, params);
-} else {
-  $('not-found').hidden = false;
 }

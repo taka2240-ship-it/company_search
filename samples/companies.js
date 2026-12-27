@@ -56,15 +56,6 @@ const COMPANIES = [
 
 const $ = (id) => document.getElementById(id);
 
-function cell(tag, role, label, content, className) {
-  const el = document.createElement(tag);
-  el.setAttribute('role', role);
-  if (label) el.dataset.label = label;
-  if (className) el.className = className;
-  el.append(content);
-  return el;
-}
-
 function span(text, className) {
   const el = document.createElement('span');
   el.className = className;
@@ -72,35 +63,29 @@ function span(text, className) {
   return el;
 }
 
-// 検索条件（params）を引き継いで、詳細から同じ検索結果に戻れるようにする
-function detailLink(company, params) {
+const formatEmployees = (company) => `${company.employees.toLocaleString('ja-JP')}人`;
+const formatListed = (company) => (company.listed ? '上場' : '非上場');
+
+// 行全体が詳細へのリンク。検索条件（params）を引き継いで、同じ検索結果に戻れるようにする
+function createRow(company, params) {
   const query = new URLSearchParams(params);
   query.set('id', company.id);
-  const link = document.createElement('a');
-  link.className = 'link';
-  link.href = `company-detail.html?${query}`;
-  link.textContent = company.name;
-  return link;
-}
 
-const formatEmployees = (company) => `${company.employees.toLocaleString('ja-JP')}人`;
-
-const listedTag = (company) =>
-  span(company.listed ? '上場' : '非上場', company.listed ? 'tag tag-success' : 'tag');
-
-function createRow(company, params) {
-  const row = document.createElement('tr');
-  row.setAttribute('role', 'row');
-  const name = cell('th', 'rowheader', '', detailLink(company, params));
-  name.scope = 'row';
-  name.append(span(company.id, 'sub-text numeric'));
-  row.append(
-    name,
-    cell('td', 'cell', '業種', company.industry),
-    cell('td', 'cell', '都道府県', company.prefecture),
-    cell('td', 'cell', '従業員数', formatEmployees(company), 'numeric'),
-    cell('td', 'cell', '設立', `${company.founded}年`, 'numeric'),
-    cell('td', 'cell', '上場区分', listedTag(company)),
+  const main = span('', 'row-main');
+  main.append(
+    span(company.name, 'row-title'),
+    span(`${company.industry}、${company.prefecture}、${formatListed(company)}`, 'row-sub'),
   );
-  return row;
+  const detail = span('', 'row-detail numeric');
+  detail.append(span(formatEmployees(company), ''), span(`${company.founded}年設立`, 'row-sub'));
+  const chevron = span('', 'chevron');
+  chevron.setAttribute('aria-hidden', 'true');
+
+  const link = document.createElement('a');
+  link.className = 'list-row';
+  link.href = `company-detail.html?${query}`;
+  link.append(main, detail, chevron);
+  const item = document.createElement('li');
+  item.append(link);
+  return item;
 }

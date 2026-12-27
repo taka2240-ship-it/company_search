@@ -1,107 +1,95 @@
 /*
- * デザイントークン（Ant Design 6.7.5 の既定ライトテーマが基準）
- * 名前は antd のトークン名をケバブケースにしたもの（colorPrimary → --color-primary）。
- * 「調整」と書いた行だけ antd の既定値と異なる。理由は docs/design-system.md を参照。
+ * デザイントークン（Apple Human Interface Guidelines が基準）
+ * 「HIG」は HIG に載っている値、「独自」はこのプロジェクトで決めた値。
+ * 理由は docs/design-system.md を参照。
  * 生の色・px 値を書いてよいのはこのファイルだけ。
  */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  /* 色: ブランド・操作 */
-  --color-primary: #0958d9;          /* 調整: antd は #1677ff。白文字で 4.5:1 に届かない */
-  --color-primary-hover: #003eb3;    /* 調整: 上に合わせて 1 段濃い blue-8 */
-  --color-primary-active: #002c8c;   /* 調整: blue-9 */
-  --color-primary-bg: #e6f4ff;
-  --color-primary-border: #91caff;
+  /* 色（ライト） */
+  --color-bg: #f2f2f7;               /* HIG: systemGray6 */
+  --color-bg-elevated: #ffffff;
+  --color-bg-bar: rgba(242, 242, 247, 0.85);
+  --color-label: #000000;
+  --color-label-secondary: #6c6c70;  /* HIG: systemGray（コントラストを上げる設定の値） */
+  --color-accent: #0066cc;           /* 独自: systemBlue は文字に使うと 4.5:1 に届かない */
+  --color-accent-fill: #0066cc;
+  --color-on-accent: #ffffff;
+  --color-separator: #d1d1d6;        /* HIG: systemGray4 */
+  --color-control: #e5e5ea;          /* HIG: systemGray5 */
+  --color-pressed: #f2f2f7;          /* HIG: systemGray6。白い面の上でだけ使う */
 
-  /* 色: 文字。意味のある文字に使えるのは text と text-secondary だけ */
-  --color-text: rgba(0, 0, 0, 0.88);
-  --color-text-secondary: rgba(0, 0, 0, 0.65);
-  --color-text-disabled: rgba(0, 0, 0, 0.25);
-  --color-text-light-solid: #ffffff;
+  /* 余白: 独自。4px 基準の 8 段階 */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
 
-  /* 色: 面と線 */
-  --color-bg-layout: #f5f5f5;
-  --color-bg-container: #ffffff;
-  --color-bg-container-disabled: rgba(0, 0, 0, 0.04);
-  --color-fill-alter: rgba(0, 0, 0, 0.02);
-  --color-fill-tertiary: rgba(0, 0, 0, 0.04);
-  --color-border: #d9d9d9;
-  --color-border-secondary: #f0f0f0;
-  --color-border-control: #8c8c8c;   /* 調整: 入力欄の枠。antd は #d9d9d9 で 3:1 に届かない */
-
-  /* 色: 状態。-text は淡い -bg の上に置く文字色 */
-  --color-success-bg: #f6ffed;
-  --color-success-border: #b7eb8f;
-  --color-success-text: #237804;     /* 調整: green-8 */
-  --color-warning-bg: #fffbe6;
-  --color-warning-border: #ffe58f;
-  --color-warning-text: #874d00;     /* 調整: gold-9 */
-  --color-error-bg: #fff2f0;
-  --color-error-border: #ffccc7;
-  --color-error-text: #a8071a;       /* 調整: red-8 */
-
-  /* 余白: 4px 基準。この 8 段階以外は使わない */
-  --size-xxs: 4px;
-  --size-xs: 8px;
-  --size-sm: 12px;
-  --size: 16px;
-  --size-md: 20px;
-  --size-lg: 24px;
-  --size-xl: 32px;
-  --size-xxl: 48px;
-
-  /* 文字 */
-  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans',
-    'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif; /* 調整: 日本語フォントを明示 */
-  --font-size-sm: 12px;
-  --font-size: 14px;
-  --font-size-lg: 16px;
-  --font-size-heading-4: 20px;
-  --font-size-heading-3: 24px;
-  --line-height-sm: 1.6666667;       /* 12 → 20px */
-  --line-height: 1.5714286;          /* 14 → 22px */
-  --line-height-lg: 1.5;             /* 16 → 24px */
-  --line-height-heading-4: 1.4;      /* 20 → 28px */
-  --line-height-heading-3: 1.3333333; /* 24 → 32px */
-  --line-height-prose: 1.7142857;    /* 追加: 日本語の長文用。14 → 24px */
-  --font-weight: 400;
-  --font-weight-strong: 600;
+  /* 文字: HIG の iOS テキストスタイル（標準サイズ）。1rem = 16pt とし、
+     ブラウザの文字サイズ設定に追従させる */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Segoe UI',
+    'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  --font-large-title: 2.125rem;      /* 34 / 41 */
+  --line-large-title: 1.2058824;
+  --font-title-2: 1.375rem;          /* 22 / 28 */
+  --line-title-2: 1.2727273;
+  --font-title-3: 1.25rem;           /* 20 / 25 */
+  --line-title-3: 1.25;
+  --font-body: 1.0625rem;            /* 17 / 22。Headline も同じ */
+  --line-body: 1.2941176;
+  --line-prose: 1.6470588;           /* 独自: 日本語の文章用。17 / 28 */
+  --font-callout: 1rem;              /* 16 / 21 */
+  --font-subhead: 0.9375rem;         /* 15 / 20 */
+  --line-subhead: 1.3333333;
+  --font-footnote: 0.8125rem;        /* 13 / 18 */
+  --line-footnote: 1.3846154;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
 
   /* 形・部品 */
-  --line-width: 1px;
-  --line-width-focus: 3px;
-  --border-radius-sm: 4px;
-  --border-radius: 6px;
-  --border-radius-lg: 8px;
-  --control-height: 32px;
-  --control-font-size: 14px;
-  --opacity-loading: 0.65;
-  --motion-duration-mid: 0.2s;
-
-  /* グリッド */
-  --grid-columns: 24;
-  --grid-gutter: 16px;
-  --layout-max-width: 1200px;
+  --hit-target: 44px;                /* HIG: iOS の標準の操作領域 */
+  --radius-group: 20px;              /* 独自 */
+  --radius-capsule: 999px;
+  --hairline: 1px;
+  --focus-ring: 3px;
+  --icon: 20px;
+  --chevron: 8px;
+  --chevron-line: 2px;
+  --bar-material: saturate(180%) blur(20px);
+  --layer-bar: 1;
+  --duration: 0.2s;
+  --layout-max-width: 820px;         /* 独自: 行の左右が離れすぎない幅 */
 }
 
-/* 指で操作する端末: Apple HIG の 44pt と、iOS の自動ズームを防ぐ 16px */
-@media (pointer: coarse) {
+@media (prefers-color-scheme: dark) {
   :root {
-    --control-height: 44px;
-    --control-font-size: 16px;
+    --color-bg: #000000;
+    --color-bg-elevated: #1c1c1e;    /* HIG: systemGray6 */
+    --color-bg-bar: rgba(0, 0, 0, 0.8);
+    --color-label: #ffffff;
+    --color-label-secondary: #aeaeb2; /* HIG: systemGray（コントラストを上げる設定の値） */
+    --color-accent: #0091ff;         /* HIG: systemBlue */
+    --color-separator: #3a3a3c;      /* HIG: systemGray4 */
+    --color-control: #2c2c2e;        /* HIG: systemGray5 */
+    --color-pressed: #242426;        /* HIG: systemGray6（コントラストを上げる設定の値） */
   }
 }
 
-/* 992px (lg) 以上はガターを広げる */
-@media (min-width: 992px) {
+@media (prefers-reduced-transparency: reduce) {
   :root {
-    --grid-gutter: 24px;
+    --color-bg-bar: var(--color-bg);
+    --bar-material: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --motion-duration-mid: 0s;
+    --duration: 0s;
   }
 }

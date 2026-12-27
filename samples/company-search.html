@@ -9,49 +9,34 @@
 </head>
 <body>
   <main class="page">
-    <header class="page-header">
+    <form id="search-form" class="section" role="search">
       <h1>企業検索</h1>
-      <p class="prose">デザイン確認用のサンプルです。表示している企業はすべて架空です。</p>
-    </header>
-
-    <section class="panel" aria-label="検索条件">
-      <form id="search-form" class="row" role="search">
-        <div class="field col-md-12 col-lg-6">
-          <label for="keyword">会社名・法人番号</label>
-          <input class="input" id="keyword" name="keyword" type="search" autocomplete="off">
-        </div>
-        <div class="field col-md-12 col-lg-6">
+      <div class="search-field">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+        <input id="keyword" name="keyword" type="search" placeholder="会社名、法人番号" aria-label="会社名、法人番号で検索" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="popup-group">
+        <div class="popup">
           <label for="industry">業種</label>
-          <select class="select" id="industry" name="industry"><option value="">すべて</option></select>
+          <select id="industry" name="industry"><option value="">すべて</option></select>
         </div>
-        <div class="field col-md-12 col-lg-6">
+        <div class="popup">
           <label for="prefecture">都道府県</label>
-          <select class="select" id="prefecture" name="prefecture"><option value="">すべて</option></select>
+          <select id="prefecture" name="prefecture"><option value="">すべて</option></select>
         </div>
-        <div class="field col-md-12 col-lg-6">
+        <div class="popup">
           <label for="employees">従業員数</label>
-          <select class="select" id="employees" name="employees">
+          <select id="employees" name="employees">
             <option value="">すべて</option>
             <option value="0-99">100人未満</option>
             <option value="100-999">100〜999人</option>
             <option value="1000-">1,000人以上</option>
           </select>
         </div>
-        <div class="actions">
-          <button class="button" type="reset">条件をクリア</button>
-          <button class="button button-primary" type="submit">検索</button>
-        </div>
-      </form>
-    </section>
-
-    <section class="panel" aria-labelledby="results-title">
-      <div class="panel-header">
-        <h2 id="results-title" tabindex="-1">検索結果 <span id="count" class="numeric" role="status"></span></h2>
-        <div class="sort-only-narrow">
+        <div class="popup">
           <label for="sort">並び順</label>
-          <select class="select" id="sort">
-            <option value="name:ascending">会社名の昇順</option>
-            <option value="name:descending">会社名の降順</option>
+          <select id="sort">
+            <option value="name:ascending">会社名</option>
             <option value="employees:descending">従業員数が多い順</option>
             <option value="employees:ascending">従業員数が少ない順</option>
             <option value="founded:ascending">設立が古い順</option>
@@ -59,32 +44,22 @@
           </select>
         </div>
       </div>
+    </form>
 
-      <!-- 狭い画面では display を変えるため、表の意味を role で明示する -->
-      <table class="table" id="results" role="table" aria-labelledby="results-title">
-        <thead role="rowgroup">
-          <tr role="row">
-            <th role="columnheader" scope="col" data-sort="name"><button class="sort-button" type="button">会社名 <span aria-hidden="true"></span></button></th>
-            <th role="columnheader" scope="col">業種</th>
-            <th role="columnheader" scope="col">都道府県</th>
-            <th role="columnheader" scope="col" class="numeric" data-sort="employees"><button class="sort-button" type="button">従業員数 <span aria-hidden="true"></span></button></th>
-            <th role="columnheader" scope="col" class="numeric" data-sort="founded"><button class="sort-button" type="button">設立 <span aria-hidden="true"></span></button></th>
-            <th role="columnheader" scope="col">上場区分</th>
-          </tr>
-        </thead>
-        <tbody role="rowgroup"></tbody>
-      </table>
-
-      <div class="empty" id="empty" hidden>
-        <p>条件に合う企業がありません。</p>
-        <p class="prose">条件を減らすか、会社名の一部だけで検索してください。</p>
+    <section class="section" aria-labelledby="count">
+      <div class="section-header">
+        <h2 id="count" role="status"></h2>
+        <button class="link" id="clear" type="button">条件をクリア</button>
       </div>
-
-      <nav class="pagination" id="pagination" aria-label="ページ送り">
-        <button class="button" id="prev" type="button">前へ</button>
-        <span class="numeric" id="page-status"></span>
-        <button class="button" id="next" type="button">次へ</button>
-      </nav>
+      <ul class="group" id="results"></ul>
+      <div class="group" id="empty" hidden>
+        <div class="empty">
+          <p class="row-title">条件に合う企業がありません</p>
+          <p class="prose">条件を減らすか、会社名の一部だけで検索してください。</p>
+          <button class="button-prominent" id="empty-clear" type="button">条件をクリア</button>
+        </div>
+      </div>
+      <p class="footnote">デザイン確認用のサンプルです。表示している企業はすべて架空です。</p>
     </section>
   </main>
   <script src="companies.js"></script>

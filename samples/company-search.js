@@ -2,10 +2,10 @@
 
 // 企業データと行の表示は companies.js にある
 const PAGE_SIZE = 10;
-const form = $('search-form');
-const headers = document.querySelectorAll('th[data-sort]');
 const FILTERS = ['keyword', 'industry', 'prefecture', 'employees'];
+// page は「さらに表示」で何ページ分まで広げたか
 const DEFAULTS = { sort: 'name', direction: 'ascending', page: 1 };
+const form = $('search-form');
 const state = { ...DEFAULTS, filters: {} };
 
 // 検索条件は URL に持たせる。既定値と空の条件は省く
@@ -25,7 +25,7 @@ function restoreFromUrl() {
     form.elements[key].value = params.get(key) ?? '';
     if (!form.elements[key].value) form.elements[key].value = '';
   }
-  state.filters = Object.fromEntries(new FormData(form));
+  state.filters = readFilters();
   const order = `${params.get('sort') ?? DEFAULTS.sort}:${params.get('direction') ?? DEFAULTS.direction}`;
   if ([...$('sort').options].some((option) => option.value === order)) {
     [state.sort, state.direction] = order.split(':');
@@ -33,6 +33,8 @@ function restoreFromUrl() {
   const page = Number(params.get('page'));
   if (Number.isInteger(page) && page > 0) state.page = page;
 }
+
+const readFilters = () => Object.fromEntries(new FormData(form));
 
 // 全角・半角と大文字・小文字の違いを無視して比較する
 const normalize = (text) => text.normalize('NFKC').toLowerCase().trim();
@@ -53,30 +55,36 @@ function findCompanies() {
       : a[state.sort] - b[state.sort]));
 }
 
+function createMoreRow(rest) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'list-row row-action';
+  button.textContent = `さらに${Math.min(rest, PAGE_SIZE)}社を表示`;
+  button.addEventListener('click', () => {
+    const next = state.page * PAGE_SIZE;
+    update({ page: state.page + 1 });
+    // ボタンは消えるので、追加した最初の行へフォーカスを移す
+    $('results').children[next].querySelector('a').focus();
+  });
+  const item = document.createElement('li');
+  item.append(button);
+  return item;
+}
+
 function render() {
   const found = findCompanies();
-  const pages = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
-  state.page = Math.min(state.page, pages);
-  const start = (state.page - 1) * PAGE_SIZE;
+  state.page = Math.min(state.page, Math.max(1, Math.ceil(found.length / PAGE_SIZE)));
+  const shown = found.slice(0, state.page * PAGE_SIZE);
   const params = toParams();
   history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}`);
 
-  $('count').textContent = `${found.length.toLocaleString('ja-JP')}件`;
-  $('results').tBodies[0].replaceChildren(...found.slice(start, start + PAGE_SIZE).map((c) => createRow(c, params)));
-  $('results').hidden = found.length === 0;
+  $('count').textContent = `${found.length.toLocaleString('ja-JP')}社`;
+  $('results').replaceChildren(...shown.map((c) => createRow(c, params)));
+  if (found.length > shown.length) $('results').append(createMoreRow(found.length - shown.length));
+  $('results').hidden = !found.length;
   $('empty').hidden = found.length > 0;
-  $('pagination').hidden = pages === 1;
-  $('page-status').textContent = `${state.page} / ${pages} ページ`;
-  $('prev').disabled = state.page === 1;
-  $('next').disabled = state.page === pages;
-
+  $('clear').hidden = !found.length || !FILTERS.some((key) => state.filters[key]);
   $('sort').value = `${state.sort}:${state.direction}`;
-  for (const th of headers) {
-    const active = th.dataset.sort === state.sort;
-    if (active) th.setAttribute('aria-sort', state.direction);
-    else th.removeAttribute('aria-sort');
-    th.querySelector('span').textContent = !active ? '↕' : state.direction === 'ascending' ? '↑' : '↓';
-  }
 }
 
 function update(changes) {
@@ -84,32 +92,33 @@ function update(changes) {
   render();
 }
 
-function movePage(offset) {
-  update({ page: state.page + offset });
-  $('results-title').focus();
+const search = () => update({ filters: readFilters() });
+
+function clearFilters() {
+  form.reset();
+  search();
+  $('keyword').focus();
 }
 
 for (const key of ['industry', 'prefecture']) {
   for (const value of new Set(COMPANIES.map((c) => c[key]))) $(key).add(new Option(value, value));
 }
 
+// 入力と同時に検索する。日本語の変換中は確定を待つ
+form.addEventListener('input', (event) => {
+  if (!event.isComposing && event.target !== $('sort')) search();
+});
+form.addEventListener('compositionend', search);
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  update({ filters: Object.fromEntries(new FormData(form)) });
+  $('keyword').blur();
 });
-form.addEventListener('reset', () => update({ filters: {} }));
-$('prev').addEventListener('click', () => movePage(-1));
-$('next').addEventListener('click', () => movePage(1));
 $('sort').addEventListener('change', (event) => {
   const [sort, direction] = event.target.value.split(':');
   update({ sort, direction });
 });
-for (const th of headers) {
-  th.querySelector('button').addEventListener('click', () => {
-    const reverse = th.dataset.sort === state.sort && state.direction === 'ascending';
-    update({ sort: th.dataset.sort, direction: reverse ? 'descending' : 'ascending' });
-  });
-}
+$('clear').addEventListener('click', clearFilters);
+$('empty-clear').addEventListener('click', clearFilters);
 
 restoreFromUrl();
 render();
