@@ -44,6 +44,24 @@ h2 {
   display: none !important;
 }
 
+/* リンク。指で操作する端末では、タップできる高さを部品と同じにする */
+.link {
+  color: var(--color-primary);
+  text-underline-offset: var(--size-xxs);
+}
+
+.link:hover {
+  color: var(--color-primary-hover);
+}
+
+@media (pointer: coarse) {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-height);
+  }
+}
+
 /* ページの骨組み */
 .page {
   display: grid;
@@ -55,7 +73,15 @@ h2 {
 
 .page-header {
   display: grid;
+  justify-items: start;
   gap: var(--size-xs);
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-xs) var(--size-sm);
 }
 
 .prose {
@@ -86,6 +112,29 @@ h2 {
   grid-template-columns: minmax(0, 1fr);
   column-gap: var(--grid-gutter);
   row-gap: var(--size);
+}
+
+/* 項目名と値の一覧（antd の Descriptions に相当） */
+.descriptions {
+  margin: 0;
+  row-gap: 0;
+}
+
+.descriptions > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--size-xs);
+  align-content: start;
+  padding: var(--size-sm) 0;
+  border-top: var(--line-width) solid var(--color-border-secondary);
+}
+
+.descriptions dt {
+  color: var(--color-text-secondary);
+}
+
+.descriptions dd {
+  margin: 0;
 }
 
 /* フォーム */
@@ -313,6 +362,13 @@ h2 {
 
   .row > .col-md-12 {
     grid-column: span 12;
+  }
+
+  /* 全幅の項目も、項目名の幅を半幅の項目とそろえる */
+  .descriptions > .item-wide {
+    grid-template-columns:
+      calc(((100% - var(--grid-gutter)) / 2 - var(--size-xs)) / 3)
+      minmax(0, 1fr);
   }
 
   .table thead {

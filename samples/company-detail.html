@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企業詳細（サンプル）</title>
+  <link rel="stylesheet" href="../styles/tokens.css">
+  <link rel="stylesheet" href="../styles/components.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <a class="link" id="back" href="company-search.html">検索結果に戻る</a>
+      <div class="title-row">
+        <h1 id="name">企業詳細</h1>
+        <span id="listed"></span>
+      </div>
+      <p class="prose">デザイン確認用のサンプルです。表示している企業はすべて架空です。</p>
+    </header>
+
+    <section class="panel" id="not-found" hidden>
+      <div class="empty">
+        <h2>企業が見つかりません</h2>
+        <p class="prose">URLが正しいか確認するか、検索画面から選び直してください。</p>
+      </div>
+    </section>
+
+    <section class="panel" id="profile" aria-labelledby="profile-title" hidden>
+      <div class="panel-header"><h2 id="profile-title">基本情報</h2></div>
+      <dl class="row descriptions" id="profile-list"></dl>
+    </section>
+
+    <section class="panel" id="related" aria-labelledby="related-title" hidden>
+      <div class="panel-header">
+        <h2 id="related-title">同じ業種の企業</h2>
+        <a class="link" id="related-all"></a>
+      </div>
+      <!-- 狭い画面では display を変えるため、表の意味を role で明示する -->
+      <table class="table" id="related-table" role="table" aria-labelledby="related-title">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">会社名</th>
+            <th role="columnheader" scope="col">業種</th>
+            <th role="columnheader" scope="col">都道府県</th>
+            <th role="columnheader" scope="col" class="numeric">従業員数</th>
+            <th role="columnheader" scope="col" class="numeric">設立</th>
+            <th role="columnheader" scope="col">上場区分</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup"></tbody>
+      </table>
+    </section>
+  </main>
+  <script src="companies.js"></script>
+  <script src="company-detail.js"></script>
+</body>
+</html>
