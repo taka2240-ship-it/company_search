@@ -1,4 +1,4 @@
-/* 記事サムネイル。400×210px で組み、3 倍で書き出す（1200×630px）。docs/design-system.md「記事サムネイル」を参照 */
+/* 記事サムネイル。400×210px で組み、3 倍で書き出す（1200×630px）。正方形は 360×360px → 1080×1080px。docs/design-system.md「記事サムネイル」を参照 */
 * { box-sizing: border-box; margin: 0; }
 
 .thumbnail {
@@ -61,4 +61,13 @@
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-strong);
   line-height: var(--line-height-lg);
+}
+
+/* 正方形（Instagram 用）: 数字を縦に積み、写真を右下に置く */
+.thumbnail-square .thumbnail-facts { flex-direction: column; }
+
+.thumbnail-square .thumbnail-portrait {
+  top: 33%;
+  right: -4%;
+  width: 54%;
 }
